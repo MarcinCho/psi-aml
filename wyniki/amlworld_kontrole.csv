@@ -1,0 +1,14 @@
+kontrola,grupa,n,illicit,wartosc
+udzial_illicit,nowa_kotwica,975,2,0.00205
+udzial_illicit,sasiad,35244,51,0.00145
+udzial_illicit,dalej,103458,144,0.00139
+dodatnia_pelnosc,bez,5,,0.1168
+dodatnia_pr_auc,bez,5,,0.1966
+dodatnia_precyzja,bez,5,,0.2092
+dodatnia_f1,bez,5,,0.1498
+dodatnia_pelnosc_top1proc,bez,5,,0.2447
+dodatnia_pelnosc,przeciek,5,,0.4264
+dodatnia_pr_auc,przeciek,5,,0.7242
+dodatnia_precyzja,przeciek,5,,0.4341
+dodatnia_f1,przeciek,5,,0.4301
+dodatnia_pelnosc_top1proc,przeciek,5,,0.6843

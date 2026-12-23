@@ -1,0 +1,4 @@
+n_silos,t,n_illicit_total,watchlist_sizes,n_ground_truth,n_recovered,match_ground_truth,time_total_s,bytes_recv,wall_s
+5,2,4545,2003|1945|2022|1966|1901,4028,4028,True,0.0892,580413,0.09
+5,3,4545,2003|1945|2022|1966|1901,1113,1113,True,0.0792,580413,0.08
+8,2,4545,1376|1294|1272|1277|1289|1456|1229|1387,4240,4240,True,0.0792,624268,0.08

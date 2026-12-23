@@ -1,0 +1,9 @@
+podzial,miara,srednia,odch_std,n_ziaren
+losowy,precyzja,0.9865,0.0028,20
+losowy,pelnosc,0.9074,0.0083,20
+losowy,f1,0.9452,0.0049,20
+losowy,pr_auc,0.9819,0.0026,20
+czasowy,precyzja,0.8847,0.013,20
+czasowy,pelnosc,0.7234,0.0031,20
+czasowy,f1,0.7959,0.0053,20
+czasowy,pr_auc,0.7946,0.0025,20

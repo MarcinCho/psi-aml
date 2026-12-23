@@ -1,0 +1,4 @@
+n,t,universe,n_elements,n_subthreshold,control_match_gt,control_leaked_sub,dict_recovered_sub,dict_wrong,dict_time_s,single_recovered_sub,single_wrong,single_time_s
+5,2,203769,4545,517,True,0,517,0,0.209,517,0,0.002
+5,3,203769,4545,3432,True,0,3432,0,0.218,3432,0,0.023
+8,2,203769,4545,305,True,0,305,0,0.212,305,0,0.001

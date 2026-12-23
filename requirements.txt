@@ -1,0 +1,9 @@
+# Wersje użyte w badaniach (Python 3.14.4)
+scikit-learn==1.9.1
+scipy==1.18.1
+pandas==3.1.1
+matplotlib==3.11.2
+numpy==2.5.4
+pytest==9.2.0
+# Protokoły PSI (psi_ecdh, psi_threshold, psi_leader) wymagają tylko biblioteki
+# standardowej i systemowej libsodium >= 1.0.18 (ristretto255, przez ctypes).

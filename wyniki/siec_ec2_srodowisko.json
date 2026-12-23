@@ -1,0 +1,3 @@
+{"data": "2026-12-19", "maszyny": "6 x c6i.large (2 vCPU, Xeon Platinum 8375C), Ubuntu 24.04, Python 3.12.3",
+ "region": "eu-north-1 (Sztokholm), trzy strefy dostępności",
+ "warunki": {"bez_opoznienia": "RTT 1,1 ms", "rtt30": "netem delay 15ms na każdej maszynie, RTT 31 ms", "rtt100": "netem delay 50ms, RTT 101 ms", "rtt30_20mbit": "netem delay 15ms rate 20mbit"}}

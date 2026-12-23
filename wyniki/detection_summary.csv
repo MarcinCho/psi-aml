@@ -1,0 +1,7 @@
+perspective,split,anchors,f1_mean,f1_std,precision_mean,recall_mean,pr_auc_mean
+global,random,0,0.7847,0.0056,0.6558,0.9769,0.9428
+global,random,1,0.7917,0.0062,0.6694,0.9691,0.9359
+global,temporal,0,0.3254,0.039,0.2046,0.8922,0.2729
+global,temporal,1,0.3377,0.0644,0.2067,0.9703,0.2799
+local,temporal,0,0.3749,0.0242,0.2548,0.7886,0.3062
+local,temporal,1,0.3757,0.0314,0.2376,0.9283,0.3049

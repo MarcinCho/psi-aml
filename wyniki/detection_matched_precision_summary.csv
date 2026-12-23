@@ -1,0 +1,7 @@
+comparison,with_mean,without_mean,diff_mean,ci95_low,ci95_high,n_seeds
+recall_at_matched_precision,0.9131,0.904,0.0091,-0.0078,0.0261,20
+precision_achieved_matchP,0.229,0.2489,-0.0199,-0.0238,-0.0159,20
+precision_at_matched_recall,0.229,0.2417,-0.0127,-0.0183,-0.0071,20
+recall_achieved_matchR,0.9131,0.9187,-0.0055,-0.0094,-0.0017,20
+recall_at_threshold_05,0.9131,0.8093,0.1039,0.0541,0.1536,20
+precision_at_threshold_05,0.229,0.26,-0.031,-0.0434,-0.0185,20
