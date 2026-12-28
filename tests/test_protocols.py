@@ -131,7 +131,7 @@ def test_holder_vector_longer_than_threshold():
 
 # ---------- limit 36 B i suma kontrolna ----------
 
-def test_element_limit_36_bytes():
+def test_element_limit_36_bytes(monkeypatch):
     ok = "1" + "A" * 35
     assert len(ok.encode()) == psi_threshold.MAX_ELEM_BYTES == 36
     v = psi_threshold.encode_secret(ok)
@@ -141,6 +141,10 @@ def test_element_limit_36_bytes():
         psi_threshold.encode_secret(ok + "B")
     with pytest.raises(ValueError):
         psi_threshold.encode_secret("")
+    # strona z za długim elementem pada, a agregator nie może czekać na nią bez końca
+    monkeypatch.setattr(psi_threshold, "TIMEOUT_S", 2)
+    with pytest.raises(TimeoutError):
+        psi_threshold.run_aggregator([[ok], [ok + "B"]], secrets.token_bytes(32), 2)
 
 
 def test_largest_encoding_fits_field():

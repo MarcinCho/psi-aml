@@ -31,7 +31,7 @@ from multiprocessing import Process
 
 from common import (PRIME_321, SHARE_BYTES_321, LABEL_BYTES,
                     hmac_bytes, derive_coeffs, shamir_eval, lagrange_zero)
-from net import CountingConn, serve_one, connect
+from net import TIMEOUT_S, CountingConn, serve_one, connect
 
 REC = LABEL_BYTES + 2 + SHARE_BYTES_321  # 59 B
 CHK_BYTES = 4
@@ -111,10 +111,12 @@ def run_aggregator(watchlists, key, t, host="127.0.0.1", port=0, start=None):
     """
     n = len(watchlists)
     srv = serve_one(host, port)
+    srv.settimeout(TIMEOUT_S)  # strona mogła paść przed połączeniem
     port = srv.getsockname()[1]
 
     t0 = time.perf_counter()
-    procs = [Process(target=_party_proc, args=(watchlists[i], i, key, t, host, port))
+    procs = [Process(target=_party_proc, args=(watchlists[i], i, key, t, host, port),
+                     daemon=True)
              for i in range(n)] if start is None else []
     for p in procs:
         p.start()

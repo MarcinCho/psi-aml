@@ -32,7 +32,7 @@ from multiprocessing import Process
 
 from common import (MERSENNE_127, SHARE_BYTES_127, h127, hmac_bytes,
                     shamir_eval, lagrange_zero)
-from net import CountingConn, serve_one, connect
+from net import TIMEOUT_S, CountingConn, serve_one, connect
 
 TAG = 16
 MAC = 16
@@ -79,8 +79,9 @@ def run_leader(s0, dbs, t, host="127.0.0.1", port=0, start=None, kses=None):
     kses = kses or secrets.token_bytes(32)  # start, kses: strony zdalne (siec.py)
     n = len(dbs)
     srv = serve_one(host, port)
+    srv.settimeout(TIMEOUT_S)  # strona mogła paść przed połączeniem
     port = srv.getsockname()[1]
-    procs = [Process(target=_party_proc, args=(dbs[i], i, kses, host, port))
+    procs = [Process(target=_party_proc, args=(dbs[i], i, kses, host, port), daemon=True)
              for i in range(n)] if start is None else []
     t0 = time.perf_counter()
 

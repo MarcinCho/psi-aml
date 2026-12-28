@@ -1,8 +1,16 @@
 #!/bin/sh
 # Odtwarza wyniki pracy: protokoły, pomiary, scenariusz Elliptic, detekcja, wykresy.
-# Uruchomienie: sh uruchom_wszystko.sh   (katalog wyników: POC_WYNIKI, domyślnie ./wyniki)
+# Uruchomienie: sh uruchom_wszystko.sh   (katalog wyników: POC_WYNIKI, domyślnie nowy wyniki_DATA_GODZINA)
 set -e
-cd "$(dirname "$0")/src"
+KOD=$(cd "$(dirname "$0")" && pwd)
+# nowy katalog, bo pomiarów zapisanych w wyniki/ skrypty nie nadpisują
+: "${POC_WYNIKI:=$KOD/wyniki_$(date +%F_%H%M%S)}"
+: "${POC_WYNIKI_ATAK:=$POC_WYNIKI}"
+mkdir -p "$POC_WYNIKI" "$POC_WYNIKI_ATAK"
+POC_WYNIKI=$(cd "$POC_WYNIKI" && pwd)
+POC_WYNIKI_ATAK=$(cd "$POC_WYNIKI_ATAK" && pwd)
+export POC_WYNIKI POC_WYNIKI_ATAK
+cd "$KOD/src"
 python3 psi_ecdh.py
 python3 psi_threshold.py
 python3 psi_leader.py
@@ -29,4 +37,4 @@ if [ -f ../data/raw/amlworld/HI-Small_Trans.csv ]; then
 fi
 # siec.py wymaga sześciu osobnych maszyn, dlatego nie jest tu uruchamiany (zob. README)
 python3 plots.py
-echo "[uruchom_wszystko] GOTOWE"
+echo "[uruchom_wszystko] GOTOWE, wyniki: $POC_WYNIKI"

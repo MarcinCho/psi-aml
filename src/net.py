@@ -9,6 +9,8 @@ import socket
 import struct
 import time
 
+TIMEOUT_S = 300  # tyle najdłużej czeka się na drugą stronę
+
 
 class CountingConn:
     """Opakowanie połączenia TCP zliczające bajty wysłane/odebrane."""
@@ -60,7 +62,7 @@ def connect(host: str, port: int, retries: int = 50, delay: float = 0.05) -> Cou
     for _ in range(retries):
         try:
             s = socket.create_connection((host, port), timeout=10)
-            s.settimeout(300)  # 10 s dotyczy tylko zestawienia połączenia, nie obliczeń
+            s.settimeout(TIMEOUT_S)  # 10 s dotyczy tylko zestawienia połączenia, nie obliczeń
             s.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
             return CountingConn(s)
         except OSError as e:

@@ -34,10 +34,11 @@ Wersje w `requirements.txt` to te, na których powstały wyniki. Detekcja zależ
 
 ## Odtwarzanie wyników pracy
 
-Skrypty uruchamia się z katalogu `src/`. Wszystkie naraz uruchamia `sh uruchom_wszystko.sh`.
+Skrypty uruchamia się z katalogu `src/`. Wszystkie naraz uruchamia `sh uruchom_wszystko.sh`,
+który zapisuje wyniki do nowego katalogu `wyniki_DATA_GODZINA`.
 
-`experiment.py`, `elliptic_scenario.py` i `atak_wspolny_k.py` nie nadpisują zapisanych pomiarów, więc przed
-powtórzeniem trzeba wskazać inne katalogi, np. `export POC_WYNIKI=/tmp/wyniki POC_WYNIKI_ATAK=/tmp/atak`.
+`experiment.py`, `elliptic_scenario.py` i `atak_wspolny_k.py` uruchamiane osobno nie nadpisują zapisanych
+pomiarów, więc przed powtórzeniem trzeba wskazać inne katalogi, np. `export POC_WYNIKI=/tmp/wyniki POC_WYNIKI_ATAK=/tmp/atak`.
 
 | W pracy | Polecenie | Plik w `wyniki/` | Dane |
 |---|---|---|---|
