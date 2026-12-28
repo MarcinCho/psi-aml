@@ -18,17 +18,6 @@ LABEL_BYTES = 16
 HMAC_BYTES = 32
 
 
-def encode_str(s: str) -> int:
-    """Koduje identyfikator (str) jako liczbę całkowitą (big-endian bytes)."""
-    return int.from_bytes(s.encode("utf-8"), "big")
-
-
-def decode_str(v: int) -> str:
-    if v == 0:
-        return ""
-    return v.to_bytes((v.bit_length() + 7) // 8, "big").decode("utf-8", errors="replace")
-
-
 def hmac_bytes(key: bytes, msg: bytes, n: int = HMAC_BYTES) -> bytes:
     return hmac.new(key, msg, hashlib.sha256).digest()[:n]
 

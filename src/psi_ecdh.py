@@ -64,10 +64,6 @@ def _hash_point(x: str) -> bytes:
     return out.raw
 
 
-def _pack(items) -> bytes:
-    return b"".join(items)
-
-
 def _unpack(buf: bytes):
     # libsodium czyta zawsze 32 bajty: krótszy rekord od strony przeciwnej
     # oznaczałby odczyt poza bufor, więc odrzucamy niepełne wiadomości.
@@ -83,7 +79,7 @@ def run_receiver(set_a, host, port, cardinality_only=False):
     masked = [_mask(a, _hash_point(x)) for x in set_a]
     conn = connect(host, port)
     conn.send_msg(b"CARD" if cardinality_only else b"FULL")
-    conn.send_msg(_pack(masked))
+    conn.send_msg(b"".join(masked))
     m_ab = _unpack(conn.recv_msg())     # H(x)^{ab}, kolejność A (w PSI-CA potasowana)
     m_b = _unpack(conn.recv_msg())      # H(y)^{b}, potasowane
     m_ba = {_mask(a, v) for v in m_b}   # H(y)^{ab}
@@ -111,8 +107,8 @@ def run_sender(set_b, srv_sock, seed=None):
         rnd.shuffle(m_ab)               # PSI-CA: ukryj, które elementy trafiły
     masked_b = [_mask(b, _hash_point(y)) for y in set_b]
     rnd.shuffle(masked_b)               # ukryj pozycje elementów B
-    conn.send_msg(_pack(m_ab))
-    conn.send_msg(_pack(masked_b))
+    conn.send_msg(b"".join(m_ab))
+    conn.send_msg(b"".join(masked_b))
     stats = {"bytes_sent": conn.bytes_sent, "bytes_recv": conn.bytes_recv}
     conn.close()
     return stats

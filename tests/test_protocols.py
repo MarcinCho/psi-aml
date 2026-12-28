@@ -19,7 +19,7 @@ import experiment
 import psi_ecdh
 import psi_leader
 import psi_threshold
-from common import PRIME_321, LABEL_BYTES
+from common import PRIME_321
 from net import serve_one
 
 
@@ -104,25 +104,13 @@ def test_threshold_record_size_and_bytes():
     assert st["n_buckets"] == len({x for w in WLS for x in w}) <= n_items
 
 
-def _buckets(elems_per_party, key, t):
-    b = {}
-    for i, elems in enumerate(elems_per_party):
-        r = psi_threshold._party_records(elems, i, key, t)
-        for off in range(0, len(r), psi_threshold.REC):
-            rec = r[off:off + psi_threshold.REC]
-            zeta = int.from_bytes(rec[LABEL_BYTES:LABEL_BYTES + 2], "big")
-            b.setdefault(rec[:LABEL_BYTES], {})[zeta] = int.from_bytes(
-                rec[LABEL_BYTES + 2:], "big")
-    return b
-
-
 def test_aggregator_has_no_key_parameter():
     assert "key" not in inspect.signature(psi_threshold.aggregate).parameters
 
 
 def test_corrupted_share_rejected():
     key = secrets.token_bytes(32)
-    b = _buckets([["wsp3"]] * 3, key, 3)
+    b = ak.published_view([["wsp3"]] * 3, key, 3)
     assert psi_threshold.aggregate(b, 3) == {"wsp3": [0, 1, 2]}
     lab = next(iter(b))
     b[lab][2] = (b[lab][2] + 1) % PRIME_321
@@ -131,13 +119,13 @@ def test_corrupted_share_rejected():
 
 def test_subthreshold_bucket_not_reconstructed():
     key = secrets.token_bytes(32)
-    b = _buckets([["sub"], ["sub"], []], key, 3)  # t-1 = 2 udziały
+    b = ak.published_view([["sub"], ["sub"], []], key, 3)  # t-1 = 2 udziały
     assert psi_threshold.aggregate(b, 3) == {}
 
 
 def test_holder_vector_longer_than_threshold():
     key = secrets.token_bytes(32)
-    b = _buckets([["x"], ["x"], ["x"], ["x"]], key, 2)
+    b = ak.published_view([["x"], ["x"], ["x"], ["x"]], key, 2)
     assert psi_threshold.aggregate(b, 2) == {"x": [0, 1, 2, 3]}
 
 

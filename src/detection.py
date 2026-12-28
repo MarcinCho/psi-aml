@@ -212,6 +212,8 @@ def fit_and_score(data, seed):
     """Zwraca (miary w kolejności SCORE_NAMES, prawdopodobieństwa klasy nielegalnej)."""
     X_train, y_train, X_test, y_test = data
     model = forest(seed).fit(X_train, y_train)
+    # predict() nie zgłasza transakcji ocenionej dokładnie na 0,5, a evaluation.scores() zgłasza.
+    # Zapisane wyniki powstały przy tej regule. Druga daje nieco inne miary, ale te same wnioski.
     precision, recall, f1, _ = precision_recall_fscore_support(
         y_test, model.predict(X_test), average="binary", zero_division=0)
     probability = model.predict_proba(X_test)[:, 1]

@@ -25,7 +25,7 @@ from pathlib import Path
 import numpy as np
 
 import psi_threshold
-from detection import D_CAP, TRAIN_MAX, dist_excluding_self
+from detection import D_CAP, TRAIN_MAX, build_adj, dist_excluding_self
 from evaluation import METRICS, compare, forest, scores
 from results import DATA_DIR, results_dir, write_csv
 
@@ -76,10 +76,7 @@ def draw_scenario(seed, data, split):
     else:
         known = np.random.default_rng(seed).random(len(y)) < 0.7
 
-    adj = defaultdict(set)
-    for a, b in edges:
-        adj[a].add(b)
-        adj[b].add(a)
+    adj, _, _ = build_adj(edges)
     watchlists = [set() for _ in range(N_SILOS)]
     for tx in np.flatnonzero((y == 1) & known):
         for k in {silo[tx]} | {silo[other] for other in adj[tx]}:
