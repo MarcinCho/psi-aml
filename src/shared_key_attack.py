@@ -1,5 +1,5 @@
 """
-atak_wspolny_k.py — co ujawnia wspólny klucz K w protokole symetrycznym?
+shared_key_attack.py — co ujawnia wspólny klucz K w protokole symetrycznym?
 
 W prototypie strony dzielą klucz K, a agregator go nie zna. Skrypt zakłada, że ktoś zna
 K i jednocześnie widzi udziały, na przykład strona w zmowie z agregatorem.
@@ -9,7 +9,7 @@ K i jednocześnie widzi udziały, na przykład strona w zmowie z agregatorem.
   B. Atak z jednego udziału: współczynniki wielomianu poza wyrazem wolnym zależą tylko
      od K i etykiety, więc wystarczy je odjąć od udziału. Nie trzeba znać identyfikatorów.
 
-Uruchomienie: python3 atak_wspolny_k.py [katalog_danych] [liczba_instytucji] [próg_t]
+Uruchomienie: python3 shared_key_attack.py [katalog_danych] [liczba_instytucji] [próg_t]
 """
 import secrets
 import sys
@@ -89,7 +89,7 @@ def main(data_dir, n_silos, t):
     classes, edges = load(data_dir)
     row = run(build_watchlists(classes, edges, n_silos), [str(tx) for tx in classes], t)
     folder = results_dir("POC_WYNIKI_ATAK", "wyniki_atak_k")
-    append_csv(folder / "atak_wspolny_k.csv", [row], ("n", "t"))
+    append_csv(folder / "shared_key_attack.csv", [row], ("n", "t"))
     print(*row.values())
 
 

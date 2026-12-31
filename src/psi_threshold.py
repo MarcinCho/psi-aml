@@ -31,7 +31,7 @@ from multiprocessing import Process
 
 from common import (PRIME_321, SHARE_BYTES_321, LABEL_BYTES,
                     hmac_bytes, derive_coeffs, shamir_eval, lagrange_zero)
-from net import TIMEOUT_S, CountingConn, serve_one, connect
+from net import TIMEOUT_S, accept, connect, serve_one
 
 REC = LABEL_BYTES + 2 + SHARE_BYTES_321  # 59 B
 CHK_BYTES = 4
@@ -103,7 +103,7 @@ def run_aggregator(watchlists, key, t, host="127.0.0.1", port=0, start=None):
     """Uruchamia n stron jako osobne procesy; agreguje udziały i rekonstruuje.
 
     Klucz K trafia wyłącznie do procesów stron (_party_proc); kod agregatora
-    (pętla zbierania + aggregate) go nie używa. `start` (siec.py): funkcja, która
+    (pętla zbierania + aggregate) go nie używa. `start` (network_benchmark.py): funkcja, która
     uruchamia strony na innych maszynach zamiast procesów lokalnych (key=None).
 
     Zwraca (result, stats): result = {element: sorted(posiadacze)},
@@ -127,8 +127,7 @@ def run_aggregator(watchlists, key, t, host="127.0.0.1", port=0, start=None):
     bytes_recv = bytes_sent = 0
     conns = []
     for _ in range(n):
-        sock, _ = srv.accept()
-        conn = CountingConn(sock)
+        conn = accept(srv)
         conns.append(conn)
         data = conn.recv_msg()
         body = data[2:]

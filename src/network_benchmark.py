@@ -1,15 +1,16 @@
 """
-siec.py — pomiar protokołów PSI na osobnych maszynach.
+network_benchmark.py — pomiar protokołów PSI na osobnych maszynach.
 
 Koordynator pełni rolę agregatora, lidera albo strony B w ECDH-PSI, a pięć stron działa na
 innych komputerach. Osobne połączenie sterujące podaje stronom parametry i sygnał startu.
 Listy powstają z ziarna przed startem zegara. Klucz K protokołu symetrycznego strony
 wyprowadzają z pliku, którego koordynator nie ma.
 
-Połączenia nie są szyfrowane, więc skrypt nadaje się tylko do danych syntetycznych.
+Bez zmiennej PSI_TLS (zob. net.py) połączenia nie są szyfrowane, więc skrypt nadaje się wtedy
+tylko do danych syntetycznych.
 
-Uruchomienie: python3 siec.py strona HOST PLIK_KLUCZA NUMER_STRONY
-              python3 siec.py koordynator WYNIKI.csv OPIS_WARUNKÓW ADRES
+Uruchomienie: python3 network_benchmark.py strona HOST PLIK_KLUCZA NUMER_STRONY
+              python3 network_benchmark.py koordynator WYNIKI.csv OPIS_WARUNKÓW ADRES
 Zmienna SIEC_PROBA=1 (po stronie koordynatora) włącza krótki przebieg próbny.
 """
 import hashlib
@@ -26,7 +27,7 @@ import experiment
 import psi_ecdh
 import psi_leader
 import psi_threshold
-from net import CountingConn, connect, serve_one
+from net import accept, connect, serve_one
 from results import write_csv
 
 CONTROL_PORT, PSI_PORT = 7000, 7001
@@ -76,7 +77,7 @@ class Coordinator:
         self.parties = [None] * N
         server = serve_one(address, CONTROL_PORT)
         for _ in range(N):
-            conn = CountingConn(server.accept()[0])
+            conn = accept(server)
             conn.sock.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
             self.parties[int(conn.recv_msg())] = conn
         server.close()

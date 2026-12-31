@@ -1,5 +1,5 @@
 """
-elliptic_kotwice.py — czy kotwice z PSI poprawiają detekcję na zbiorze Elliptic?
+elliptic_anchors.py — czy kotwice z PSI poprawiają detekcję na zbiorze Elliptic?
 
 Transakcje przydziela się losowo do pięciu instytucji, bo zbiór nie podaje, kto je
 obserwuje. Instytucja zna etykiety tylko z własnej listy i ocenia własne transakcje.
@@ -12,7 +12,7 @@ nie mają więc połączenia z żadną transakcją testową z kroków 35-49. St�
   wewnatrz  w każdym kroku znane jest 70% etykiet, a ocenia się pozostałe 30%. Pokazuje,
             czy kotwice pomagają, gdy połączenie w grafie istnieje, ale nie jest prognozą.
 
-Uruchomienie: python3 elliptic_kotwice.py [liczba_ziaren] [katalog_danych]
+Uruchomienie: python3 elliptic_anchors.py [liczba_ziaren] [katalog_danych]
 """
 import random
 import secrets
@@ -168,9 +168,9 @@ def main(n_seeds, data_dir):
             rows += [run(seed, data, split, feature_set) for seed in range(301, 301 + n_seeds)]
             print(split, feature_set, "gotowe", flush=True)
     folder = results_dir()
-    write_csv(folder / "elliptic_kotwice.csv", rows)
+    write_csv(folder / "elliptic_anchors.csv", rows)
     summary = summarise(rows, ("wariant", "cechy"))
-    write_csv(folder / "elliptic_kotwice_podsumowanie.csv", summary)
+    write_csv(folder / "elliptic_anchors_summary.csv", summary)
     for row in summary:
         print(*row.values())
 

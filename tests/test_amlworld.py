@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 from sklearn.metrics import average_precision_score
 
-import amlworld_kotwice as am
+import amlworld_anchors as am
 
 HEADER = ["Timestamp", "From Bank", "Account", "To Bank", "Account", "Amount Received",
           "Receiving Currency", "Amount Paid", "Payment Currency", "Payment Format",
@@ -81,5 +81,5 @@ def test_average_precision_matches_sklearn():
 def test_whole_study(data_file, tmp_path, monkeypatch):
     monkeypatch.setattr(am, "N_BOOTSTRAP", 20)
     assert am.main(2, data_file, tmp_path) in (True, False)
-    with open(tmp_path / "amlworld_kotwice_podsumowanie.csv") as f:
+    with open(tmp_path / "amlworld_anchors_summary.csv") as f:
         assert len(list(csv.DictReader(f))) == 25

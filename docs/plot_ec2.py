@@ -1,7 +1,7 @@
 """Ilustracje pomiaru na EC2: układ maszyn, przebieg jednego pomiaru, wyniki.
 
-python3 docs/rysuj_pomiar_ec2.py   -> docs/ec2_*.png i docs/ec2_*.pdf
-Schematy odpowiadają src/siec.py, wykres powstaje z wyniki/siec_ec2_podsumowanie.csv.
+python3 docs/plot_ec2.py   -> docs/ec2_*.png i docs/ec2_*.pdf
+Schematy odpowiadają src/network_benchmark.py, wykres powstaje z wyniki/network_ec2_summary.csv.
 """
 import csv
 import os
@@ -61,7 +61,7 @@ def uklad():
            color=NIEB, fontsize=17)
     a.text(5.45, 0.9, "netem: opóźnia wysyłanie na każdej\nmaszynie o 0, 15 lub 50 ms,\nw ostatnim wariancie limit 20 Mb/s",
            ha="left", va="center", color=CZER, fontsize=17)
-    zapisz(f, "ec2_uklad")
+    zapisz(f, "ec2_layout")
 
 
 def przebieg():
@@ -88,11 +88,11 @@ def przebieg():
     ramka(a, xk - 1.5, 0.3, 3.0, 0.65, "porównuje wynik\nze stanem faktycznym", kolor=POM, fs=12)
     a.annotate("", (10.0, 1.3), (10.0, 5.02), arrowprops=dict(arrowstyle="<|-|>", color=CZER, lw=1.8), zorder=3)
     a.text(10.15, 3.16, "mierzony czas", rotation=90, va="center", ha="left", color=CZER)
-    zapisz(f, "ec2_przebieg")
+    zapisz(f, "ec2_sequence")
 
 
 def wyniki():
-    with open(os.path.join(TU, "..", "wyniki", "siec_ec2_podsumowanie.csv"), encoding="utf-8") as fh:
+    with open(os.path.join(TU, "..", "wyniki", "network_ec2_summary.csv"), encoding="utf-8") as fh:
         d = {(r["protokol"], int(r["m"]), r["warunki"]): r for r in csv.DictReader(fh)}
     war = [("bez_opoznienia", "1 ms"), ("rtt30", "30 ms"), ("rtt100", "100 ms"), ("rtt30_20mbit", "30 ms,\n20 Mb/s")]
     f, osie = plt.subplots(1, 3, figsize=(12, 4.2))
@@ -118,7 +118,7 @@ def wyniki():
     osie[0].legend(frameon=False, loc="upper left", fontsize=12)
     f.supxlabel("czas odpowiedzi sieci (RTT) i przepustowość", fontsize=13, y=0.04)
     f.tight_layout(rect=(0, 0.03, 1, 1))
-    zapisz(f, "ec2_wyniki")
+    zapisz(f, "ec2_results")
 
 
 if __name__ == "__main__":

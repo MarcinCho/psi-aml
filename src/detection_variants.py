@@ -1,12 +1,12 @@
 """
-detection_warianty.py — czy wynik zależy od ustawień generatora z detection.py?
+detection_variants.py — czy wynik zależy od ustawień generatora z detection.py?
 
 Każdy wariant zmienia jedno ustawienie i powtarza porównanie bez kotwic i z kotwicami
 (perspektywa lokalna, podział czasowy) na tych samych ziarnach.
   bez_granicy  obcina łańcuchy na granicy okna uczenia, więc żaden nie sięga do testu,
   wyzszy_prog  wyznacza kotwice przy progu t = 3.
 
-Uruchomienie: python3 detection_warianty.py [liczba_ziaren]
+Uruchomienie: python3 detection_variants.py [liczba_ziaren]
 """
 import statistics
 import sys
@@ -56,9 +56,9 @@ def main(n_seeds):
     with ProcessPoolExecutor(5) as pool:
         rows = list(pool.map(run_variant, *zip(*jobs)))
     folder = results_dir()
-    write_csv(folder / "detection_warianty.csv", rows)
+    write_csv(folder / "detection_variants.csv", rows)
     summary = summarise(rows)
-    write_csv(folder / "detection_warianty_podsumowanie.csv", summary)
+    write_csv(folder / "detection_variants_summary.csv", summary)
     for row in summary:
         print(*row.values())
 

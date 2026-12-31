@@ -1,7 +1,7 @@
 """
-kotwice_niepewnosc.py — czy zmiany pełności na Elliptic i Elliptic++ to nie przypadek?
+anchors_uncertainty.py — czy zmiany pełności na Elliptic i Elliptic++ to nie przypadek?
 
-Przedziały ufności z elliptic_kotwice.py i ellipticpp_kotwice.py obejmują tylko losowy
+Przedziały ufności z elliptic_anchors.py i ellipticpp_anchors.py obejmują tylko losowy
 przydział do instytucji, bo zbiór testowy jest w każdym powtórzeniu ten sam. Tutaj
 dochodzą dwie kontrole:
   1. szum modelu: drugi las bez kotwic, uczony z innym ziarnem,
@@ -9,7 +9,7 @@ dochodzą dwie kontrole:
      bo transakcje z jednego kroku są od siebie zależne.
 Pełność liczy się łącznie dla wszystkich instytucji, na pełnym zestawie cech.
 
-Uruchomienie: python3 kotwice_niepewnosc.py [liczba_ziaren]
+Uruchomienie: python3 anchors_uncertainty.py [liczba_ziaren]
 """
 import sys
 from concurrent.futures import ProcessPoolExecutor
@@ -17,8 +17,8 @@ from functools import cache
 
 import numpy as np
 
-import elliptic_kotwice
-import ellipticpp_kotwice
+import elliptic_anchors
+import ellipticpp_anchors
 from evaluation import forest
 from results import DATA_DIR, results_dir, write_csv
 
@@ -31,13 +31,13 @@ N_BOOTSTRAP = 10000
 
 @cache
 def elliptic_data():
-    return elliptic_kotwice.load(DATA_DIR)
+    return elliptic_anchors.load(DATA_DIR)
 
 
 @cache
 def ellipticpp_data():
-    data = ellipticpp_kotwice.load(DATA_DIR / "ellipticpp")
-    return data, ellipticpp_kotwice.build_graphs(data)
+    data = ellipticpp_anchors.load(DATA_DIR / "ellipticpp")
+    return data, ellipticpp_anchors.build_graphs(data)
 
 
 def first_step(steps):
@@ -51,13 +51,13 @@ def test_hits(dataset, seed):
     if dataset == "ellipticpp":
         data, graphs = ellipticpp_data()
         y = data[1]
-        scenario = ellipticpp_kotwice.draw_scenario(seed, data, graphs[0])
-        inputs_per_silo = ellipticpp_kotwice.model_inputs(data, graphs, scenario, "pelne")
+        scenario = ellipticpp_anchors.draw_scenario(seed, data, graphs[0])
+        inputs_per_silo = ellipticpp_anchors.model_inputs(data, graphs, scenario, "pelne")
     else:
         data = elliptic_data()
         y = data[3]
-        scenario = elliptic_kotwice.draw_scenario(seed, data, dataset)
-        inputs_per_silo = elliptic_kotwice.model_inputs(data, scenario, "pelne")
+        scenario = elliptic_anchors.draw_scenario(seed, data, dataset)
+        inputs_per_silo = elliptic_anchors.model_inputs(data, scenario, "pelne")
 
     hits = np.zeros((len(MODELS), len(y)), bool)
     tested = np.zeros(len(y), bool)
@@ -124,7 +124,7 @@ def main(n_seeds):
     for dataset in FIRST_SEED:
         own = [result for (name, _), result in zip(jobs, repetitions) if name == dataset]
         rows += summarise(dataset, count_by_step(own), rng)
-    write_csv(results_dir() / "kotwice_niepewnosc.csv", rows)
+    write_csv(results_dir() / "anchors_uncertainty.csv", rows)
     for row in rows:
         print(*row.values())
 

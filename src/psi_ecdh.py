@@ -31,7 +31,7 @@ import random
 import threading
 import time
 
-from net import CountingConn, serve_one, connect
+from net import accept, connect, serve_one
 
 REC = 32  # bajtów na element
 
@@ -98,8 +98,7 @@ def run_sender(set_b, srv_sock, seed=None):
     """Strona B (serwer): przyjmuje jedno połączenie i obsługuje protokół."""
     rnd = random.Random(seed)
     b = _new_scalar()
-    sock, _ = srv_sock.accept()
-    conn = CountingConn(sock)
+    conn = accept(srv_sock)
     mode = conn.recv_msg()
     m_a = _unpack(conn.recv_msg())
     m_ab = [_mask(b, v) for v in m_a]

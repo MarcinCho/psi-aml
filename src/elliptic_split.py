@@ -1,5 +1,5 @@
 """
-elliptic_podzial.py — o ile podział losowy zawyża ocenę modelu na zbiorze Elliptic?
+elliptic_split.py — o ile podział losowy zawyża ocenę modelu na zbiorze Elliptic?
 
 Ten sam las losowy (165 cech zbioru) ocenia się przy dwóch podziałach transakcji
 z etykietą:
@@ -7,7 +7,7 @@ z etykietą:
   - czasowy: uczenie na krokach 1-34, test na krokach 35-49 (Weber i in., 2019).
 Przy podziale czasowym między powtórzeniami zmienia się tylko ziarno modelu.
 
-Uruchomienie: python3 elliptic_podzial.py [liczba_ziaren] [katalog_danych]
+Uruchomienie: python3 elliptic_split.py [liczba_ziaren] [katalog_danych]
 """
 import statistics
 import sys
@@ -16,7 +16,7 @@ import numpy as np
 from sklearn.model_selection import train_test_split
 
 from detection import TRAIN_MAX
-from elliptic_kotwice import load
+from elliptic_anchors import load
 from evaluation import METRICS, forest, scores
 from results import DATA_DIR, results_dir, write_csv
 
@@ -52,9 +52,9 @@ def main(n_seeds, data_dir):
     _, step, feats, y, _ = load(data_dir)
     rows = [row for seed in range(801, 801 + n_seeds) for row in run(seed, step, feats, y)]
     folder = results_dir()
-    write_csv(folder / "elliptic_podzial.csv", rows)
+    write_csv(folder / "elliptic_split.csv", rows)
     summary = summarise(rows)
-    write_csv(folder / "elliptic_podzial_podsumowanie.csv", summary)
+    write_csv(folder / "elliptic_split_summary.csv", summary)
     for row in summary:
         print(*row.values())
 

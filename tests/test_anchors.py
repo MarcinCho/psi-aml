@@ -5,7 +5,7 @@ import numpy as np
 import pytest
 
 from detection import D_CAP, build_adj, dist_excluding_self
-from ellipticpp_kotwice import Graph
+from ellipticpp_anchors import Graph
 
 
 @pytest.mark.parametrize("seed", range(20))

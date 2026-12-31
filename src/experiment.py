@@ -181,8 +181,9 @@ def write_environment(folder):
                    "python": platform.python_version(), "cpu_count": os.cpu_count(),
                    "cpu_affinity": (len(os.sched_getaffinity(0))
                                     if hasattr(os, "sched_getaffinity") else None),
-                   "base_seed": BASE_SEED, "repeats": REPEATS}
-    (folder / "srodowisko.json").write_text(json.dumps(environment, indent=2))
+                   "base_seed": BASE_SEED, "repeats": REPEATS,
+                   "tls": bool(os.environ.get("PSI_TLS"))}
+    (folder / "environment.json").write_text(json.dumps(environment, indent=2))
 
 
 def main(axis=None, value=None):

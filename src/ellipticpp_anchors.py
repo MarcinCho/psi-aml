@@ -1,5 +1,5 @@
 """
-ellipticpp_kotwice.py — czy kotwice z PSI poprawiają detekcję na zbiorze Elliptic++?
+ellipticpp_anchors.py — czy kotwice z PSI poprawiają detekcję na zbiorze Elliptic++?
 
 Elementami list są prawdziwe adresy Bitcoin (Elmougy i Liu, KDD 2023). Adres może
 występować w wielu krokach czasowych, więc inaczej niż w Elliptic adresy znane
@@ -14,7 +14,7 @@ Podział czasowy:
 Cechy w pliku opisują całe życie adresu, dlatego pomija się te, które zdradzają czas
 (SKIPPED). Przydział adresów do instytucji jest umowny i losowany.
 
-Uruchomienie: python3 ellipticpp_kotwice.py [liczba_ziaren] [katalog_danych]
+Uruchomienie: python3 ellipticpp_anchors.py [liczba_ziaren] [katalog_danych]
 """
 import secrets
 import sys
@@ -25,7 +25,7 @@ import numpy as np
 
 import psi_threshold
 from detection import D_CAP, TRAIN_MAX
-from elliptic_kotwice import FEATURE_SETS, N_SILOS, PSI_T, mean_scores, summarise
+from elliptic_anchors import FEATURE_SETS, N_SILOS, PSI_T, mean_scores, summarise
 from results import DATA_DIR, results_dir, write_csv
 
 SKIPPED = ("block_appeared", "lifetime", "sent_block", "received_block", "num_timesteps")
@@ -205,10 +205,10 @@ def main(n_seeds, data_dir):
         psi_rows += new_psi_rows
         print("ziarno", seed, "gotowe", flush=True)
     folder = results_dir()
-    write_csv(folder / "ellipticpp_kotwice.csv", rows)
+    write_csv(folder / "ellipticpp_anchors.csv", rows)
     write_csv(folder / "ellipticpp_psi.csv", psi_rows)
     summary = summarise(rows, ("cechy",))
-    write_csv(folder / "ellipticpp_kotwice_podsumowanie.csv", summary)
+    write_csv(folder / "ellipticpp_anchors_summary.csv", summary)
     for row in summary:
         print(*row.values())
 

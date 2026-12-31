@@ -1,5 +1,5 @@
 """
-ekspozycja_tipping_off.py — ile z listy instytucji ujawnia wynik protokołu przy progu t?
+tipping_off_exposure.py — ile z listy instytucji ujawnia wynik protokołu przy progu t?
 
 Art. 73 ust. 1 AMLR zakazuje ujawniania informacji o zgłoszeniach, a art. 75 ust. 4
 lit. k wymaga zgody FIU na wymianę informacji o podejrzanych transakcjach. Wspólny
@@ -12,7 +12,7 @@ Dla list ze zbioru Elliptic liczy się dwie miary:
 Próg t = 1 odpowiada jawnej wymianie list. Wynik protokołu jest równy stanowi
 faktycznemu (sprawdza to elliptic_scenario.py), więc miary liczy się wprost z list.
 
-Uruchomienie: python3 ekspozycja_tipping_off.py [katalog_danych]
+Uruchomienie: python3 tipping_off_exposure.py [katalog_danych]
 """
 import sys
 from collections import Counter
@@ -43,7 +43,7 @@ def main(data_dir):
     for n_silos in (5, 8):
         watchlists = [set(w) for w in build_watchlists(classes, edges, n_silos)]
         rows += [exposure(watchlists, t) for t in range(1, n_silos + 1)]
-    write_csv(results_dir() / "ekspozycja_tipping_off.csv", rows)
+    write_csv(results_dir() / "tipping_off_exposure.csv", rows)
     for row in rows:
         print(*row.values())
 

@@ -1,5 +1,5 @@
 """
-amlworld_kotwice.py — czy kotwice z PSI poprawiają detekcję na zbiorze AMLworld?
+amlworld_anchors.py — czy kotwice z PSI poprawiają detekcję na zbiorze AMLworld?
 
 AMLworld (Altman i in., 2023) to dane syntetyczne, ale każdy rachunek ma w nich
 przypisany bank, więc przydziału do instytucji nie trzeba losować. Etykiety mają
@@ -13,9 +13,9 @@ Bank widzi i ocenia tylko transakcje, w których jest stroną. Kotwice dostaje b
 informacji o posiadaczach. Zanim powstanie jakikolwiek model, skrypt sprawdza, czy
 nowe dla banku kotwice w ogóle dotyczą ocenianych transakcji.
 
-Uruchomienie: python3 amlworld_kotwice.py [liczba_ziaren]
-              python3 amlworld_kotwice.py --zasieg     # tylko zasięg kotwic
-              python3 amlworld_kotwice.py --kontrole   # kontrole dodane po poznaniu wyniku
+Uruchomienie: python3 amlworld_anchors.py [liczba_ziaren]
+              python3 amlworld_anchors.py --zasieg     # tylko zasięg kotwic
+              python3 amlworld_anchors.py --kontrole   # kontrole dodane po poznaniu wyniku
 """
 import csv
 import secrets
@@ -369,7 +369,7 @@ def anchors_help(summary):
 def main(n_seeds, path, folder):
     data = load(path)
     n_banks, reach = choose_consortium(data)
-    write_csv(folder / "amlworld_zasieg.csv", reach)
+    write_csv(folder / "amlworld_reach.csv", reach)
     if n_banks is None:
         print("Za mało transakcji w zasięgu nowych kotwic, badanie niczego nie rozstrzygnie")
         return None
@@ -380,14 +380,14 @@ def main(n_seeds, path, folder):
     rankings, n_groups = rank_all(data, largest_banks(data, n_banks), n_seeds, rng)
     values = np.array([[consortium_scores(rankings[name, i]) for name in MODELS]
                        for i in range(n_seeds)])
-    write_csv(folder / "amlworld_kotwice.csv", [
+    write_csv(folder / "amlworld_anchors.csv", [
         {"n": n_banks, "ziarno": FIRST_SEED + i, "wariant": name,
          **dict(zip(METRICS, np.round(values[i, m], 5)))}
         for i in range(n_seeds) for m, name in enumerate(MODELS)])
 
     n_illicit = int(sum(ranking.y.sum() for ranking in rankings["bez", 0]))
     summary = summarise(values, bootstrap(rankings, n_seeds, n_groups, rng), n_banks, n_illicit)
-    write_csv(folder / "amlworld_kotwice_podsumowanie.csv", summary)
+    write_csv(folder / "amlworld_anchors_summary.csv", summary)
     for row in summary:
         print(*row.values())
     helpful = anchors_help(summary)
@@ -440,7 +440,7 @@ def controls(path, folder, n_seeds=5):
     views = [BankView(data, bank) for bank in banks]
     rows = illicit_share_by_distance(data, views, watchlists, find_anchors(data, watchlists, 2))
     rows += leaked_labels(data, views, watchlists, n_seeds)
-    write_csv(folder / "amlworld_kontrole.csv", rows)
+    write_csv(folder / "amlworld_checks.csv", rows)
     for row in rows:
         print(*row.values())
 

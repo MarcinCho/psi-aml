@@ -32,7 +32,7 @@ from multiprocessing import Process
 
 from common import (MERSENNE_127, SHARE_BYTES_127, h127, hmac_bytes,
                     shamir_eval, lagrange_zero)
-from net import TIMEOUT_S, CountingConn, serve_one, connect
+from net import TIMEOUT_S, accept, connect, serve_one
 
 TAG = 16
 MAC = 16
@@ -76,7 +76,7 @@ def _party_proc(db, party_idx, kses, host, port):
 
 def run_leader(s0, dbs, t, host="127.0.0.1", port=0, start=None, kses=None):
     """Lider z listą referencyjną s0; dbs = bazy pozostałych n stron (procesy)."""
-    kses = kses or secrets.token_bytes(32)  # start, kses: strony zdalne (siec.py)
+    kses = kses or secrets.token_bytes(32)  # start, kses: strony zdalne (network_benchmark.py)
     n = len(dbs)
     srv = serve_one(host, port)
     srv.settimeout(TIMEOUT_S)  # strona mogła paść przed połączeniem
@@ -107,8 +107,7 @@ def run_leader(s0, dbs, t, host="127.0.0.1", port=0, start=None, kses=None):
         start()
     conns = []
     for _ in range(n):
-        sock, _ = srv.accept()
-        conn = CountingConn(sock)
+        conn = accept(srv)
         idx = int.from_bytes(conn.recv_msg(), "big")  # strona przedstawia się
         conn.send_msg(b"".join(downlinks[idx]))
         conns.append(conn)

@@ -13,7 +13,7 @@ from multiprocessing import Process
 
 import pytest
 
-import atak_wspolny_k as ak
+import shared_key_attack as ak
 import common
 import experiment
 import psi_ecdh
