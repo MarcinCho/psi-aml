@@ -58,3 +58,15 @@ def test_client_without_certificate_is_rejected(certs, monkeypatch):
         net.accept(server)
     thread.join()
     server.close()
+
+
+def test_silent_connection_times_out(certs, monkeypatch):
+    """Połączenie, które nic nie wysyła, nie może zatrzymać agregatora na stałe."""
+    monkeypatch.setattr(net, "TIMEOUT_S", 0.2)
+    for tls_folder in ("", str(certs)):
+        monkeypatch.setenv("PSI_TLS", tls_folder)
+        server = net.serve_one("127.0.0.1", 0)
+        server.settimeout(5)
+        with socket.create_connection(server.getsockname()), pytest.raises(TimeoutError):
+            net.accept(server).recv_msg()
+        server.close()

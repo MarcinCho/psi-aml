@@ -77,7 +77,9 @@ def serve_one(host: str, port: int, backlog: int = 16) -> socket.socket:
 
 
 def accept(srv: socket.socket) -> CountingConn:
-    return CountingConn(_secure(srv.accept()[0], server_side=True))
+    sock = srv.accept()[0]
+    sock.settimeout(TIMEOUT_S)  # obejmuje też zestawianie TLS
+    return CountingConn(_secure(sock, server_side=True))
 
 
 def connect(host: str, port: int, retries: int = 50, delay: float = 0.05) -> CountingConn:
